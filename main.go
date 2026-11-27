@@ -1,4 +1,4 @@
-// Command porta-dvara is a concurrent TCP connect port scanner.
+// Command dvara is a concurrent TCP connect port scanner.
 //
 // Use only on systems you own or are explicitly authorized to test.
 package main
@@ -14,13 +14,13 @@ import (
 
 	"flag"
 
-	"github.com/Linuxboii/porta-dvara/scan"
+	"github.com/Linuxboii/dvara/scan"
 )
 
-const usage = `porta-dvara - concurrent TCP connect port scanner
+const usage = `dvara - concurrent TCP connect port scanner
 
 Usage:
-  porta-dvara [flags] <target[,target...]>
+  dvara [flags] <target[,target...]>
 
 Targets may be hostnames, IPs, or IPv4 CIDR blocks (e.g. 10.0.0.0/28).
 
@@ -36,9 +36,9 @@ Flags:
   -h, --help     Show this help
 
 Examples:
-  porta-dvara --top100 scanme.nmap.org
-  porta-dvara -p 1-1024 --banner 192.168.1.10
-  porta-dvara -p 22,80,443 --json 10.0.0.0/29
+  dvara --top100 scanme.nmap.org
+  dvara -p 1-1024 --banner 192.168.1.10
+  dvara -p 22,80,443 --json 10.0.0.0/29
 
 Use only on systems you own or are explicitly authorized to test.
 `
@@ -59,7 +59,7 @@ func main() {
 }
 
 func run(args []string) int {
-	fs := flag.NewFlagSet("porta-dvara", flag.ContinueOnError)
+	fs := flag.NewFlagSet("dvara", flag.ContinueOnError)
 	fs.SetOutput(os.Stderr)
 	fs.Usage = func() { fmt.Fprint(os.Stderr, usage) }
 
@@ -139,7 +139,7 @@ func run(args []string) int {
 func printTable(results []scan.Result, targets []string, nports int, elapsed time.Duration, noColor bool) {
 	c := newColorizer(noColor)
 	fmt.Printf("%s %d host(s), %d port(s) in %s\n\n",
-		c.bold("porta-dvara:"), len(targets), nports, elapsed.Round(time.Millisecond))
+		c.bold("dvara:"), len(targets), nports, elapsed.Round(time.Millisecond))
 
 	if len(results) == 0 {
 		fmt.Println("  no open ports found")

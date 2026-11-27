@@ -1,12 +1,12 @@
-# porta-dvara
+# dvara
 
 A fast, concurrent TCP connect port scanner for the command line.
 
 ## The name
 
-*porta* is Latin for "gate" or "door". *dvāra* (द्वार) is Sanskrit for "doorway"
-or "gateway". A port is exactly that: a door into a host. The scanner walks the
-doors and tells you which ones open.
+*dvāra* (द्वार) is Sanskrit for "door", "doorway" or "gateway". A port is
+exactly that: a door into a host. The scanner walks the doors and tells you
+which ones open.
 
 ## Features
 
@@ -25,21 +25,21 @@ doors and tells you which ones open.
 Requires Go 1.22 or newer.
 
 ```sh
-go install github.com/Linuxboii/porta-dvara@latest
+go install github.com/Linuxboii/dvara@latest
 ```
 
 Or build from a clone:
 
 ```sh
-git clone https://github.com/Linuxboii/porta-dvara
-cd porta-dvara
-go build -o porta-dvara .
+git clone https://github.com/Linuxboii/dvara
+cd dvara
+go build -o dvara .
 ```
 
 ## Usage
 
 ```
-porta-dvara [flags] <target[,target...]>
+dvara [flags] <target[,target...]>
 
   -p, --ports    Port spec: "80,443", "1-1024", "22,80,8000-8100" (default: top-100)
       --top100   Scan the 100 most common ports
@@ -57,8 +57,8 @@ porta-dvara [flags] <target[,target...]>
 Scan the top 100 ports of a host:
 
 ```
-$ porta-dvara --top100 scanme.nmap.org
-porta-dvara: 1 host(s), 100 port(s) in 2.1s
+$ dvara --top100 scanme.nmap.org
+dvara: 1 host(s), 100 port(s) in 2.1s
 
   HOST               PORT    SERVICE          BANNER
   ----               ----    -------          ------
@@ -71,8 +71,8 @@ porta-dvara: 1 host(s), 100 port(s) in 2.1s
 Grab banners from specific ports:
 
 ```
-$ porta-dvara -p 22,80 --banner scanme.nmap.org
-porta-dvara: 1 host(s), 2 port(s) in 582ms
+$ dvara -p 22,80 --banner scanme.nmap.org
+dvara: 1 host(s), 2 port(s) in 582ms
 
   HOST               PORT    SERVICE          BANNER
   ----               ----    -------          ------
@@ -85,7 +85,7 @@ porta-dvara: 1 host(s), 2 port(s) in 582ms
 Expand a CIDR block and emit JSON:
 
 ```
-$ porta-dvara -p 80,443 --json 10.0.0.0/29
+$ dvara -p 80,443 --json 10.0.0.0/29
 [
   {
     "host": "10.0.0.3",
@@ -99,7 +99,7 @@ $ porta-dvara -p 80,443 --json 10.0.0.0/29
 ## Authorized use only
 
 Port scanning networks you do not own or administer may be unlawful and against
-acceptable-use policies. Use porta-dvara **only on systems you own or are
+acceptable-use policies. Use dvara **only on systems you own or are
 explicitly authorized to test**. `scanme.nmap.org` is a host the Nmap project
 provides specifically for scan testing.
 
